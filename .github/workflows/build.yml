@@ -35,6 +35,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ManetteSouris-windows
-          path: |
-            files/dist/ManetteSouris.exe
-            files/config.json
+          path: files/dist/ManetteSouris.exe
