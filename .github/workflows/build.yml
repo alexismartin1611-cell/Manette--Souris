@@ -1,0 +1,40 @@
+name: Build Windows EXE
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install pygame pynput pyinstaller
+
+      - name: Build executable
+        working-directory: files
+        run: |
+          pyinstaller --onefile --windowed --name "ManetteSouris" `
+            --hidden-import=pynput.keyboard._win32 `
+            --hidden-import=pynput.mouse._win32 `
+            --hidden-import=pygame `
+            manette_souris_gui.py
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ManetteSouris-windows
+          path: |
+            files/dist/ManetteSouris.exe
+            files/config.json
