@@ -1,0 +1,32 @@
+{
+  "_lisez_moi": "Modifiez ce fichier pour reassigner les touches. Actions possibles : mouse_left, mouse_right, mouse_middle, scroll_up, scroll_down, key:<nom_touche> (ex: key:space, key:a, key:enter, key:f1), ou 'none' pour desactiver.",
+
+  "touche_activation": "f9",
+
+  "molette_stick_active": true,
+  "stick_deplacement": "left",
+  "stick_molette": "right",
+
+  "sensibilite_souris": 25,
+  "sensibilite_molette": 4,
+  "zone_morte": 0.22,
+
+  "boutons": {
+    "A": "mouse_left",
+    "B": "mouse_right",
+    "X": "mouse_middle",
+    "Y": "key:e",
+    "LB": "scroll_up",
+    "RB": "scroll_down",
+    "LT": "none",
+    "RT": "none",
+    "BACK": "none",
+    "START": "none",
+    "L3": "none",
+    "R3": "none",
+    "DPAD_UP": "key:up",
+    "DPAD_DOWN": "key:down",
+    "DPAD_LEFT": "key:left",
+    "DPAD_RIGHT": "key:right"
+  }
+}
